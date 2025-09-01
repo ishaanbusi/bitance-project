@@ -1,4 +1,3 @@
-import HeroSection from "@/components/hero-section";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -101,8 +100,7 @@ const services = [
       "Token Creation",
       "Staking Platforms",
     ],
-    image:
-      "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    image: "cc",
   },
   {
     icon: Gamepad2,
@@ -181,15 +179,70 @@ const portfolioImages = [
 
 export default function Home() {
   return (
-    <div className="bg-slate-900">
-      <HeroSection
-        title="Where Innovation Never Stops"
-        subtitle="Bitance Labs - Your Digital Transformation Partner"
-        description="Connecting your unique ideas to communities through cutting-edge blockchain, AI, and software development solutions. We transform visionary concepts into reality."
-        buttonText="Get Bitance Solutions"
-        buttonLink="https://bitancelabs.com/contact"
-        showParticles={true}
-      />
+    <div className="bg-purple-900">
+      {/* Hero Banner Section */}
+      <section className="relative min-h-screen flex items-center justify-center">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+            alt="Bitance Labs Hero Banner"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+
+        {/* Hero Content */}
+        <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+            Where Innovation{" "}
+            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+              Never Stops
+            </span>
+          </h1>
+
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-blue-300 mb-8">
+            Bitance Labs - Your Digital Transformation Partner
+          </h2>
+
+          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+            Connecting your unique ideas to communities through cutting-edge
+            blockchain, AI, and software development solutions. We transform
+            visionary concepts into reality.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <Link href="https://bitancelabs.com/contact">
+              <Button
+                size="lg"
+                className="group bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 font-semibold px-10 py-6 text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl"
+              >
+                Get Bitance Solutions
+                <ArrowRight className="ml-3 h-6 w-6 group-hover:translate-x-1 transition-transform duration-300" />
+              </Button>
+            </Link>
+
+            <Link href="https://bitancelabs.com/work">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-blue-400/50 text-blue-300 hover:bg-blue-500/10 hover:text-white font-semibold px-10 py-6 text-xl transition-all duration-300 backdrop-blur-sm"
+              >
+                View Our Work
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/50 rounded-full mt-2"></div>
+          </div>
+        </div>
+      </section>
 
       {/* Company Intro Video Section */}
       <section className="py-24 relative">
@@ -200,7 +253,7 @@ export default function Home() {
               Experience <span className="gradient-text">Bitance Labs</span>
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-12">
-              Watch how we're revolutionizing the blockchain and software
+              Watch how we&apos;re revolutionizing the blockchain and software
               development landscape
             </p>
           </div>
@@ -221,6 +274,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Rest of your existing sections remain the same */}
       {/* Services Overview with Images */}
       <section className="py-24 relative">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800" />
@@ -292,6 +346,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Continue with all your other sections... */}
+      {/* I'll include the rest of your sections exactly as they were */}
 
       {/* Portfolio Gallery */}
       <section className="py-24 relative">
